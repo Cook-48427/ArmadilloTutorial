@@ -1,0 +1,142 @@
+{
+  "version": 5,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "Debug",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "Release",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "WindowsBase",
+      "hidden": true,
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "architecture": {
+        "value": "x64",
+        "strategy": "external"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Windows" ]
+        }
+      }
+    },
+    {
+      "name": "WindowsClang",
+      "inherits": "WindowsBase",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang-cl",
+        "CMAKE_C_COMPILER": "clang-cl"
+      }
+    },
+    {
+      "name": "linux-base",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "hidden": true,
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "g++",
+        "CMAKE_C_COMPILER": "gcc"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [ "Linux" ]
+        },
+        "microsoft.com/VisualStudioRemoteSettings/CMake/1.0": {
+          "sourceDir": "$env{HOME}/.vs/$ms{projectDirName}"
+        }
+      }
+    },
+    {
+      "name": "msvc-debug",
+      "displayName": "MSVC Debug",
+      "inherits": [ "Debug", "WindowsBase" ]
+    },
+    {
+      "name": "msvc-release",
+      "displayName": "MSVC Release",
+      "inherits": [ "Release", "WindowsBase" ]
+    },
+    {
+      "name": "clang-debug",
+      "displayName": "Clang Debug",
+      "inherits": [ "Debug", "WindowsClang" ]
+    },
+    {
+      "name": "clang-release",
+      "displayName": "Clang Release",
+      "inherits": [ "Release", "WindowsClang" ]
+    },
+    {
+      "name": "gcc-debug",
+      "displayName": "GCC Debug",
+      "inherits": [ "Debug", "linux-base" ]
+    },
+    {
+      "name": "gcc-release",
+      "displayName": "GCC Release",
+      "inherits": [ "Release", "linux-base" ]
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "build-targets",
+      "hidden": true
+    },
+    {
+      "name": "msvc-debug-build",
+      "configurePreset": "msvc-debug",
+      "displayName": "MSVC Debug",
+      "inherits": "build-targets",
+      "hidden": false
+    },
+    {
+      "name": "msvc-release-build",
+      "configurePreset": "msvc-release",
+      "displayName": "MSVC Release",
+      "inherits": "build-targets",
+      "hidden": false
+    },
+    {
+      "name": "clang-debug-build",
+      "configurePreset": "clang-debug",
+      "displayName": "Clang Debug",
+      "inherits": "build-targets",
+      "hidden": false
+    },
+    {
+      "name": "clang-release-build",
+      "configurePreset": "clang-release",
+      "displayName": "Clang Release",
+      "inherits": "build-targets",
+      "hidden": false
+    },
+    {
+      "name": "gcc-debug-build",
+      "configurePreset": "gcc-debug",
+      "displayName": "GCC Debug",
+      "hidden": false
+    },
+    {
+      "name": "gcc-release-build",
+      "configurePreset": "gcc-release",
+      "displayName": "GCC Release",
+      "hidden": false
+    }
+  ] 
+}
